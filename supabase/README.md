@@ -33,6 +33,8 @@ Aplica en orden:
 16. `supabase/migrations/0015_combo_payment_sync.sql`
 17. `supabase/migrations/0016_brinca_start_idempotency.sql`
 18. `supabase/migrations/0017_combo_moto_block_15_min.sql`
+19. `supabase/migrations/0018_combo_settings.sql`
+20. `supabase/migrations/0019_exclude_paused_time_from_billing.sql`
 
 Puedes hacerlo desde SQL Editor o con Supabase CLI.
 

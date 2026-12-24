@@ -1,1 +1,2 @@
-git
+-- PENDIENTE: aqui falta la funcion public.set_combo_payment que usa la app.
+-- Existe (si existe) solo en la base de Supabase; hay que copiarla a este archivo.

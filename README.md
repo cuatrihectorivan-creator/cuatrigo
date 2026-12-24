@@ -21,6 +21,14 @@ cp .env.example .env.local
 npm run dev
 ```
 
+## Pruebas
+
+```bash
+npm test
+```
+
+Las reglas de cobro se prueban aplicando las migraciones en un Postgres en memoria (PGlite); no usan Supabase.
+
 ## Variables
 
 ```bash
@@ -59,6 +67,8 @@ Revisa:
 - `supabase/migrations/0015_combo_payment_sync.sql`
 - `supabase/migrations/0016_brinca_start_idempotency.sql`
 - `supabase/migrations/0017_combo_moto_block_15_min.sql`
+- `supabase/migrations/0018_combo_settings.sql`
+- `supabase/migrations/0019_exclude_paused_time_from_billing.sql`
 - `supabase/README.md`
 
 ## Deploy en Cloudflare Pages

@@ -4,6 +4,7 @@ import type {
   BrincaSession,
   BrincaSettings,
   Combo,
+  ComboSettings,
   ComboFinanceRow,
   ComboFinanceSummary,
   FinanceByAtvRow,
@@ -515,6 +516,36 @@ export async function refreshExpiredBrincaSessions(): Promise<number> {
   }
 
   return Number(data ?? 0)
+}
+
+/** Devuelve null si la base aun no tiene la migracion 0018. */
+export async function fetchComboSettings(): Promise<ComboSettings | null> {
+  const { data, error } = await supabase
+    .from('combo_settings')
+    .select('moto_minutes,moto_price_cop,brinca_minutes,brinca_price_cop')
+    .maybeSingle()
+
+  if (error) {
+    if (error.code === 'PGRST205' || error.code === '42P01') {
+      return null
+    }
+    throw error
+  }
+
+  return (data as ComboSettings | null) ?? null
+}
+
+export async function updateComboSettings(input: ComboSettings): Promise<void> {
+  const { error } = await supabase.rpc('update_combo_settings', {
+    p_moto_minutes: input.moto_minutes,
+    p_moto_price_cop: input.moto_price_cop,
+    p_brinca_minutes: input.brinca_minutes,
+    p_brinca_price_cop: input.brinca_price_cop,
+  })
+
+  if (error) {
+    throw error
+  }
 }
 
 export async function fetchCombos(limit = 80): Promise<Combo[]> {

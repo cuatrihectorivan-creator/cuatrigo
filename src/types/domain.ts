@@ -121,3 +121,10 @@ export interface Combo {
   created_at: string
   updated_at: string
 }
+
+export interface ComboSettings {
+  moto_minutes: number
+  moto_price_cop: number
+  brinca_minutes: number
+  brinca_price_cop: number
+}
